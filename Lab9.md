@@ -2,7 +2,7 @@
 
 # Lab 9 – The PID Feedback Controller
 
-*By: Lauren Kargas and Natalie Cupples
+By: Lauren Kargas and Natalie Cupples
 
 
 # Introduction/Summary 

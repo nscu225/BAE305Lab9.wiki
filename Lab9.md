@@ -70,7 +70,11 @@ In Lab 9 (Take Control: The PID Feedback Controller), we worked on setting up a 
 
 ### Part 1- PID Use
 
-_Figure 3: Final code for Part 1 of the lab_
+_Figure 3: Our robot car_
+![](https://media-hosting.imagekit.io/0c76516ace1a4de5/IMG_6433.jpg?Expires=1840810329&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=YoeV3KjC5VcIdjVx7idyinIohHXZMBLpRokRx8Uu7RXbwB~PK8TXHKcszwkRUDbbdJY-V6dB-aWKU2TnZCeMnlg98I1hYDMfqLGAxY0w3MtNccz~oeJz3nb0HRMziEOrfEdcL4ud8TAJR29E5nuKGuW1b7etxXDLeWkgDhvbwQAhYS8oly98wiZBY4YiaASh1cK0dlQplaRKv47cR~Ww-smxlA83gOHJjPKSKxC8H6UOhJ-vZSmCkeULUZTMEVF-QqZqpSZuIRDm1YE94XFjdw~Zy94ZBJ7d1KkJVPdNS912VTZ0g1JyqhJY6QyVYKgn7lL3MMw4kkF~ZAtimeOMcQ__)
+
+
+_Figure 4: Final code for Part 1 of the lab_
 
 ```cpp
 #include <SoftwareSerial.h>
@@ -281,9 +285,9 @@ void parseData() {      // split the data into its parts
 }
 ```
 
-###Part 2- Keep Your Distance
+### Part 2- Keep Your Distance
 
-_Figure 4: The additions to the original code that setup Part 2 of this lab_
+_Figure 5: The additions to the original code that setup Part 2 of this lab_
 
 ```cpp
 void moveWithPID(double pidOutput)
@@ -295,9 +299,9 @@ void moveWithPID(double pidOutput)
 }
 ```
 
-###Part 3- Wall Follower
+### Part 3- Wall Follower
 
-_Figure 5: The additions to the original code that setup Part 3 of this lab_
+_Figure 6: The additions to the original code that setup Part 3 of this lab_
 
 ```cpp
 void moveWithPID(double pidOutput)

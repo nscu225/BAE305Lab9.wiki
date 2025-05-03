@@ -1,13 +1,13 @@
-# Laboratory Report for Lab 6 of BAE305 Spring 2024 
+# Laboratory Report for Lab 9 of BAE305 Spring 2024 
 
 # Lab 9 – The PID Feedback Controller
 
-*By: Lauren Kargas and Natalie Cupples
+By: Lauren Kargas and Natalie Cupples
 
 
 # Introduction/Summary 
 
-The goal of Lab 6- Moving with a Purpose is to learn how to understand and slightly change code given to you to reach a result. There are two parts to this Lab, one part focusing on using the Ultrasonic Sensor, then part 2 is advancing using your motors with the Ultrasonic Sensor. Part 1 was creating the circuit with the Ultrasonic Sensor, and using the code the Arduino IDE website provided. Then, we measured how accurate the readings are from the sensor to our real life readings with a ruler. Part 2 was creating a different circuit with the motors and code provided on Arduino IDE website, with this code given we had to adjust it to run our motors differently. The second part of Part 2 was connecting the motors and the Ultrasonic Sensor, making the motor turn off when it reached a specific distance. We learned the basics of coding and being able to start with declarations, then the setup, then the loop you want. Understanding this order and establishing our declarations as a string or integer was a big part of this lab. The outcome(s) are presented in the code we provide in this report in the Results section, showing how we learned to change inputs and outputs to control our motors by entering speed, as well as using the ultrasonic sensor to control the motor functions of starting and stopping.  
+In Lab 9 (Take Control: The PID Feedback Controller), we worked on setting up a PID control system to help a robot stay a certain distance away from a wall. We used an ultrasonic sensor to measure the distance and controlled the robot’s motors using an Arduino. First, we added the PID_v2 library to the code and set up the set point, measurement, and output. After that, we programmed the robot to move forward or backward based on how far it was from the wall. Later, we modified the robot so it could follow along a wall by adjusting the left and right motor speeds separately. Although we had to tune the Kp, Ki, and Kd values a few times to get it working smoothly, each part of the lab was successful. Overall, this lab helped us understand how PID controllers work and how to tune them to make a system more stable.
 
 # Materials/Testing Equipment 
 
@@ -67,11 +67,16 @@ The goal of Lab 6- Moving with a Purpose is to learn how to understand and sligh
 * See our final code in Figure 5 in Results*
 
 # Results 
+
 ### Part 1- PID Use
 
-_Figure 3: Final code for Part 1 of the lab_
+_Figure 3: Our robot car_
+![](https://media-hosting.imagekit.io/0c76516ace1a4de5/IMG_6433.jpg?Expires=1840810329&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=YoeV3KjC5VcIdjVx7idyinIohHXZMBLpRokRx8Uu7RXbwB~PK8TXHKcszwkRUDbbdJY-V6dB-aWKU2TnZCeMnlg98I1hYDMfqLGAxY0w3MtNccz~oeJz3nb0HRMziEOrfEdcL4ud8TAJR29E5nuKGuW1b7etxXDLeWkgDhvbwQAhYS8oly98wiZBY4YiaASh1cK0dlQplaRKv47cR~Ww-smxlA83gOHJjPKSKxC8H6UOhJ-vZSmCkeULUZTMEVF-QqZqpSZuIRDm1YE94XFjdw~Zy94ZBJ7d1KkJVPdNS912VTZ0g1JyqhJY6QyVYKgn7lL3MMw4kkF~ZAtimeOMcQ__)
 
-`*/
+
+_Figure 4: Final code for Part 1 of the lab_
+
+```cpp
 #include <SoftwareSerial.h>
 #include <PID_v2.h>
 
@@ -277,26 +282,29 @@ void parseData() {      // split the data into its parts
     //strcpy(botSpeed, strtokIndx); // Use this line for sending speed as text
     botSpeed = atoi(strtokIndx);     // Use this line for sending sepeed as an integer
 
-}`
+}
+```
 
-Part 2- Keep Your Distance
+### Part 2- Keep Your Distance
 
-_Figure 4: The additions to the original code that setup Part 2 of this lab_
+_Figure 5: The additions to the original code that setup Part 2 of this lab_
 
-`void moveWithPID(double pidOutput)
+```cpp
+void moveWithPID(double pidOutput)
 {
-  int motorSpeed = map(pidOutput, 0, 255, -255, 255);
+    int motorSpeed = map(pidOutput, 0, 255, -255, 255);
 
     rightMotor(motorSpeed);
     leftMotor(motorSpeed);
-  }`
+}
+```
 
+### Part 3- Wall Follower
 
-Part 3- Wall Follower
+_Figure 6: The additions to the original code that setup Part 3 of this lab_
 
-_Figure 5: The additions to the original code that setup Part 3 of this lab_
-
-`void moveWithPID(double pidOutput)
+```cpp
+void moveWithPID(double pidOutput)
 {
   int rightmotorSpeed = map(pidOutput, 0, 255, -100, 100);
   int leftmotorSpeed = map(pidOutput, 0, 255, -100, 100);
@@ -313,37 +321,13 @@ _Figure 5: The additions to the original code that setup Part 3 of this lab_
     rightMotor(0);
     leftMotor(0);
   }
-}`
-
-
-* The sensor read 29.17 cm at 30 cm away.
-* The sensor read 28.78 cm at 29 cm away.
-* The sensor read 3.98 cm at 4 cm away.
-
-### Part 2- Controlling Motor Speed
-* The right and left motors moved in opposite directions, which was first noticed when testing f 60.
-
-These results show that the Ultrasonic Sensor was not exactly right on its measurements, but got more accurate as we got closer to the Sensor. This is common when working with devices, because nothing is ever perfectly going to measure something, and different measuring devices. Also, the code that we had to change was a learning curve, but aided in our learning of how to declare and reference an integer versus a string. The motors were able to meet all of the requirements of the lab, but the motors spun opposite ways.
+}
+```
 
 # Discussion 
 
-### Part 1 Discussion Questions:
-
-What is the resolution of this sensing system? 
-
-We found that the resolution of the sensing system is 1/100 of a cm. This means that the sensor can read values up to two decimal places (e.g. 5.68 cm).
-
-Try to move your obstacle by a millimeter and determine qualitatively how precise it is. 
-
-After playing around with different materials and various distances, we determined that the ultrasonic sensor is very precise. When we placed an object at 30 cm, it read 29.17 cm, giving an error value of only 2.8%. We got similar results when placing the object at 29 cm (0.7% error) and 4 cm (0.5% error). 
-
-### Part 2 Discussion Questions:
-
-What is the minimum speed number for the motors to move forward?
-
-The minimum speed for the motors to move forward is around 30 on the PWM scale. 
+### Part 1:
+### Part 2:
+### Part 3:
 
 # Conclusion 
-
-In summary, all parts of the lab were completed and recorded. In Part 1, we learned how to connect an ultrasonic sensor to a RedBoard and write a code to operate it. We ultimately determined that the resolution of the sensor is 1/100 cm and that the system is very precise. For Part 2 of the lab, we connected two different motors to the RedBoard (while keeping the ultrasonic sensor on), and wrote a code that can change the speed of both elements. We determined that that the minimum speed the motors could rotate is about 30 and the maximum is 255. In addition to the electrical components, ultrasonic sensor, and motor controlling we learned and troubleshooted the code to be able to rearrange and change many inputs components in the loop. Overall, we learned how to control various components from the SparkFun Inventors' Kit and how to edit and manipulate code to operate them. 
-

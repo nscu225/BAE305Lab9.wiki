@@ -2,7 +2,7 @@
 
 # Lab 9 – The PID Feedback Controller
 
-By: Lauren Kargas and Natalie Cupples
+By: Natalie Cupples
 
 
 # Introduction/Summary 
@@ -326,8 +326,8 @@ void moveWithPID(double pidOutput)
 
 # Discussion 
 
-### Part 1:
-### Part 2:
-### Part 3:
+Although there weren't any discussion questions to answer throughout the lab, I'll share my thoughts on things that went right and wrong while completing this assignment. To start, the program in Part 1 wasn't writing the correct responses. Instead of giving three numerical values for measurement, output, and set point, it instead read a number, 0, then another number. I think that this error came from not establishing MEAS = distance; early enough in my code. However, after moving on from this part, my robot did a good job following the new functions and responded well to objects being in front of it. 
 
 # Conclusion 
+
+In this lab, I learned how to use a PID controller within the Arduino software to control the movement of a robot car. This was done by importing a library into previously written code and running it with an ultrasonic sensor. I learned how to tune the Kp, Ki, and Kd values to get the robot moving smoothly and responding correctly. I also learned how to use the map function to scale the PID output, allowing the robot to adjust its movements based on its proximity to a wall. Overall, this lab helped me better understand how feedback control systems work in real-world applications.

@@ -47,7 +47,7 @@ In Lab 9 (Take Control: The PID Feedback Controller), we worked on setting up a 
 - Include the line myPID.Compute(); in the loop function to run the PID after calculating the distance.
 - Write the setpoint, measurement, and output values to the serial port to verify the operation.
 
-* See our final code in Figure 3 in Results*
+* See our final code in Figure 4 in Results*
 
 ## Part 2- Keep Your Distance
 
@@ -55,7 +55,7 @@ In Lab 9 (Take Control: The PID Feedback Controller), we worked on setting up a 
 - Use the function (map(variable, minValue, maxValue, newminValue, newmaxValue)) and assign the motor speed a value between -255 and 255.
 - Tune the Kp, Ki, and Kd values until the robot is performing correctly. 
 
-* See our final code in Figure 4 in Results*
+* See our final code in Figure 5 in Results*
 
 ## Part 3- Wall Follower
 
@@ -64,7 +64,7 @@ In Lab 9 (Take Control: The PID Feedback Controller), we worked on setting up a 
 - Modify the map function using basic arithmetic to change the right and left speeds depending on the output of the PID. 
 - Tune the PID controller like in step 2.1
 
-* See our final code in Figure 5 in Results*
+* See our final code in Figure 6 in Results*
 
 # Results 
 
